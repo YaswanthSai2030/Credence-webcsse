@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Credence — Events</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header>
+      <h1>Credence</h1>
+    </header>
+
+    <main>
+  <h2>Upcoming events</h2>
+  <p>Explore college fests and workshops, then register to attend.</p>
+
+  <section id="events" class="events">
+    <p>Loading events…</p>
+  </section>
+
+  <section id="registration">
+  <h2>Register for an event</h2>
+  <p id="selected-event">Choose an event above to begin.</p>
+
+  <form id="registration-form">
+    <label for="attendee-name">Your name</label>
+    <input id="attendee-name" name="name" type="text" required>
+
+    <label for="attendee-email">Your email</label>
+    <input id="attendee-email" name="email" type="email" required>
+
+    <button type="submit">Submit registration</button>
+  </form>
+
+  <p id="registration-message"></p>
+</section>
+</main>
+    <script src="app.js"></script>
+  </body>
+</html>
