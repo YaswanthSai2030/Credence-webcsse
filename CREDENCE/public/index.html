@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Credence — Events</title>
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="style.css">
   </head>
   <body>
     <header>
@@ -16,25 +16,54 @@
   <p>Explore college fests and workshops, then register to attend.</p>
 
   <section id="events" class="events">
-    <p>Loading events…</p>
+    <p></p>
   </section>
 
-  <section id="registration">
+
+
+ <section id="registration">
   <h2>Register for an event</h2>
-  <p id="selected-event">Choose an event above to begin.</p>
+  <p id="selected-event">Choose an event above to register.</p>
 
-  <form id="registration-form">
-    <label for="attendee-name">Your name</label>
-    <input id="attendee-name" name="name" type="text" required>
+  <form id="registration-form" hidden>
+    <label for="participant-type">Participant type</label>
+    <select id="participant-type" name="participantType" required>
+      <option value="">Choose one</option>
+      <option value="student">Student</option>
+      <option value="external">External participant</option>
+    </select>
 
-    <label for="attendee-email">Your email</label>
-    <input id="attendee-email" name="email" type="email" required>
+    <label for="attendee-name">Name</label>
+    <input id="attendee-name" name="name" type="text" autocomplete="name" required>
+
+    <label for="attendee-email">Email</label>
+    <input id="attendee-email" name="email" type="email" autocomplete="email" required>
+
+    <label for="college">College</label>
+    <input id="college" name="college" type="text" required>
+
+    <div id="student-fields" hidden>
+      <label for="roll-number">Roll number</label>
+      <input id="roll-number" name="rollNumber" type="text" disabled>
+
+      <label for="department">Department</label>
+      <input id="department" name="department" type="text" disabled>
+    </div>
+
+    <div id="external-fields" hidden>
+      <label for="organization">Organization</label>
+      <input id="organization" name="organization" type="text" disabled>
+
+      <label for="contact-details">Contact details</label>
+      <input id="contact-details" name="contactDetails" type="text" disabled>
+    </div>
 
     <button type="submit">Submit registration</button>
   </form>
 
   <p id="registration-message"></p>
 </section>
+
 </main>
     <script src="app.js"></script>
   </body>

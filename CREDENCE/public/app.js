@@ -12,6 +12,16 @@ const events = [
 ];
 
 const eventsSection = document.querySelector("#events");
+const selectedEvent = document.querySelector("#selected-event");
+const registrationForm = document.querySelector("#registration-form");
+const registrationMessage = document.querySelector("#registration-message");
+const participantType = document.querySelector("#participant-type");
+const studentFields = document.querySelector("#student-fields");
+const externalFields = document.querySelector("#external-fields");
+const rollNumber = document.querySelector("#roll-number");
+const department = document.querySelector("#department");
+const organization = document.querySelector("#organization");
+const contactDetails = document.querySelector("#contact-details");
 
 eventsSection.innerHTML = events.map((event) => {
   return `
@@ -29,20 +39,46 @@ eventsSection.addEventListener("click", (event) => {
   if (event.target.matches("button")) {
     const eventCard = event.target.closest(".event-card");
     const eventName = eventCard.querySelector("h3").textContent;
-    alert(`You clicked Register for ${eventName}`);
-  }
-});
-eventsSection.addEventListener("click", (event) => {
-  if (event.target.matches("button")) {
-    const eventCard = event.target.closest(".event-card");
-    const eventName = eventCard.querySelector("h3").textContent;
-   const registrationForm = document.querySelector("#registration-form");
-const registrationMessage = document.querySelector("#registration-message");
 
-eventsSection.addEventListener("click", (event) => {
-  if (event.target.matches("button")) {
+    selectedEvent.textContent = `You are registering for: ${eventName}`;
     registrationForm.hidden = false;
     registrationMessage.textContent = "";
   }
-});   
 });
+
+participantType.addEventListener("change", () => {
+  const isStudent = participantType.value === "student";
+  const isExternal = participantType.value === "external";
+
+  studentFields.hidden = !isStudent;
+  externalFields.hidden = !isExternal;
+
+  rollNumber.disabled = !isStudent;
+  department.disabled = !isStudent;
+  organization.disabled = !isExternal;
+  contactDetails.disabled = !isExternal;
+
+  rollNumber.required = isStudent;
+  department.required = isStudent;
+  organization.required = isExternal;
+  contactDetails.required = isExternal;
+});
+//explain the below syntax
+
+
+registrationForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+
+  const formData = new FormData(registrationForm);
+  const registration = Object.fromEntries(formData.entries());
+
+  registration.eventName = selectedEvent.textContent;//explain what is this line doing .this 
+
+  registrationMessage.textContent =
+    `Thanks, ${registration.name}. Your registration form is complete for ${registration.eventName}.`;
+
+  registrationForm.reset();
+  registrationForm.hidden = true;
+  selectedEvent.textContent = "Choose an event above to register.";
+});
+
