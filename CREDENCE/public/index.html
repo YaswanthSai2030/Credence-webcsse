@@ -7,64 +7,81 @@
     <link rel="stylesheet" href="style.css">
   </head>
   <body>
-    <header>
+    <header class="site-header">
       <h1>Credence</h1>
+      <p>Find an event, then register to attend.</p>
     </header>
 
     <main>
-  <h2>Upcoming events</h2>
-  <p>Explore college fests and workshops, then register to attend.</p>
+      <section aria-labelledby="events-heading">
+        <h2 id="events-heading">Upcoming events</h2>
+        <div id="events" class="events" aria-live="polite">
+          <p>Loading events...</p>
+        </div>
+      </section>
 
-  <section id="events" class="events">
-    <p></p>
-  </section>
+      <section class="panel" aria-labelledby="add-event-heading">
+        <h2 id="add-event-heading">Add an event</h2>
+        <p>Enter an event below. After saving, it will appear in the events list.</p>
 
+        <form id="event-form">
+          <label for="event-name">Event name</label>
+          <input id="event-name" name="name" type="text" required maxlength="100">
 
+          <label for="event-date">Date</label>
+          <input id="event-date" name="date" type="date" required>
 
- <section id="registration">
-  <h2>Register for an event</h2>
-  <p id="selected-event">Choose an event above to register.</p>
+          <label for="event-description">Description</label>
+          <textarea id="event-description" name="description" rows="4" required maxlength="1000"></textarea>
 
-  <form id="registration-form" hidden>
-    <label for="participant-type">Participant type</label>
-    <select id="participant-type" name="participantType" required>
-      <option value="">Choose one</option>
-      <option value="student">Student</option>
-      <option value="external">External participant</option>
-    </select>
+          <button type="submit">Save event</button>
+        </form>
+        <p id="event-message" role="status" aria-live="polite"></p>
+      </section>
 
-    <label for="attendee-name">Name</label>
-    <input id="attendee-name" name="name" type="text" autocomplete="name" required>
+      <section id="registration" class="panel" aria-labelledby="registration-heading">
+        <h2 id="registration-heading">Register for an event</h2>
+        <p id="selected-event">Choose an event above to register.</p>
 
-    <label for="attendee-email">Email</label>
-    <input id="attendee-email" name="email" type="email" autocomplete="email" required>
+        <form id="registration-form" hidden>
+          <label for="participant-type">Participant type</label>
+          <select id="participant-type" name="participantType" required>
+            <option value="">Choose one</option>
+            <option value="student">Student</option>
+            <option value="external">External participant</option>
+          </select>
 
-    <label for="college">College</label>
-    <input id="college" name="college" type="text" required>
+          <label for="attendee-name">Name</label>
+          <input id="attendee-name" name="name" type="text" autocomplete="name" required>
 
-    <div id="student-fields" hidden>
-      <label for="roll-number">Roll number</label>
-      <input id="roll-number" name="rollNumber" type="text" disabled>
+          <label for="attendee-email">Email</label>
+          <input id="attendee-email" name="email" type="email" autocomplete="email" required>
 
-      <label for="department">Department</label>
-      <input id="department" name="department" type="text" disabled>
-    </div>
+          <label for="college">College</label>
+          <input id="college" name="college" type="text" required>
 
-    <div id="external-fields" hidden>
-      <label for="organization">Organization</label>
-      <input id="organization" name="organization" type="text" disabled>
+          <div id="student-fields" hidden>
+            <label for="roll-number">Roll number</label>
+            <input id="roll-number" name="rollNumber" type="text" disabled>
 
-      <label for="contact-details">Contact details</label>
-      <input id="contact-details" name="contactDetails" type="text" disabled>
-    </div>
+            <label for="department">Department</label>
+            <input id="department" name="department" type="text" disabled>
+          </div>
 
-    <button type="submit">Submit registration</button>
-  </form>
+          <div id="external-fields" hidden>
+            <label for="organization">Organization</label>
+            <input id="organization" name="organization" type="text" disabled>
 
-  <p id="registration-message"></p>
-</section>
+            <label for="contact-details">Contact details</label>
+            <input id="contact-details" name="contactDetails" type="text" disabled>
+          </div>
 
-</main>
+          <button type="submit">Submit registration</button>
+        </form>
+        <p id="registration-message" role="status" aria-live="polite"></p>
+      </section>
+    </main>
+
     <script src="app.js"></script>
   </body>
 </html>

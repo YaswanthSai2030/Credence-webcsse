@@ -1,17 +1,100 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #1f2937;
+  background: #f3f6fb;
+}
+
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
-  padding: 2rem;
-  font-family: Arial, sans-serif;
-  color: #202438;
-  background: #f4f6fb;
 }
 
-header,
+.site-header {
+  padding: 2rem max(1.25rem, calc((100% - 960px) / 2));
+  color: white;
+  background: #183b66;
+}
+
+.site-header h1,
+.site-header p {
+  margin: 0;
+}
+
+.site-header p {
+  margin-top: 0.35rem;
+  color: #d8e6f5;
+}
+
 main {
-  max-width: 900px;
-  margin: 0 auto 2rem;
+  width: min(960px, calc(100% - 2rem));
+  margin: 2rem auto;
 }
 
-h1 {
-  color: #273c8c;
+.events {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1rem;
+}
+
+.event-card,
+.panel {
+  padding: 1.25rem;
+  border: 1px solid #d6deea;
+  border-radius: 0.75rem;
+  background: white;
+  box-shadow: 0 4px 14px rgb(20 43 74 / 6%);
+}
+
+.panel {
+  margin-top: 1.5rem;
+}
+
+.event-card h3,
+.panel h2 {
+  margin-top: 0;
+}
+
+form {
+  display: grid;
+  gap: 0.65rem;
+  max-width: 560px;
+}
+
+input,
+select,
+textarea,
+button {
+  font: inherit;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 0.65rem;
+  border: 1px solid #aab7c8;
+  border-radius: 0.4rem;
+}
+
+button {
+  width: fit-content;
+  margin-top: 0.4rem;
+  padding: 0.65rem 1rem;
+  border: 0;
+  border-radius: 0.4rem;
+  color: white;
+  background: #1c5d9f;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #164a7e;
+}
+
+[hidden] {
+  display: none !important;
 }
